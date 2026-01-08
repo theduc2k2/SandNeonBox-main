@@ -1,0 +1,378 @@
+/* * /css/ui/tabs.css
+ * RESPONSIBILITY: Layout and styling for specific Tabs (Home, Shop, Team, Rank, Events).
+ */
+
+.tab-pane {
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-pane.active {
+    display: flex;
+}
+
+/* --- HOME TAB --- */
+#tab-home {
+    position: absolute;
+    inset: 0;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.campaign-map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* LOGO BOX - CANDY STYLE */
+.logo-box {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: 5;
+    text-align: center;
+    animation: floatLogo 3s ease-in-out infinite;
+}
+
+.logo-title {
+    font-family: 'Chewy', cursive;
+    font-size: 58px;
+    font-weight: 400;
+    color: #FFFFFF;
+    text-shadow:
+        3px 3px 0 #FF69B4,
+        6px 6px 0 #9D5CFF,
+        9px 9px 15px rgba(0, 0, 0, 0.2);
+    letter-spacing: 2px;
+    line-height: 0.95;
+    transform: rotate(-3deg);
+}
+
+.logo-subtitle {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    color: #FF8C42;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 18px;
+    text-shadow:
+        2px 2px 0 #FFFFFF,
+        0 0 10px rgba(255, 140, 66, 0.5);
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.4),
+            transparent);
+    padding: 8px 25px;
+    border-radius: 20px;
+}
+
+/* PLAY AREA */
+.play-area-wrapper {
+    position: absolute;
+    left: 0;
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + 15px);
+    width: 100%;
+    padding: 25px 0 15px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chest-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    width: 100%;
+    justify-content: center;
+}
+
+.chest-slot {
+    width: 22vw;
+    max-width: 90px;
+    height: 26vw;
+    max-height: 110px;
+    background: linear-gradient(to bottom, #FFFFFF, #F0E6FF);
+    border: 4px solid #FFFFFF;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 12px;
+    position: relative;
+    box-shadow:
+        0 6px 0 rgba(157, 92, 255, 0.4),
+        0 12px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s;
+}
+
+.chest-slot::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    right: 6px;
+    height: 35%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), transparent);
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+.chest-slot:hover {
+    transform: translateY(-8px);
+}
+
+.chest-slot.active {
+    border-color: #52D681;
+    box-shadow:
+        0 6px 0 rgba(82, 214, 129, 0.5),
+        0 12px 25px rgba(82, 214, 129, 0.3),
+        0 0 30px rgba(82, 214, 129, 0.4);
+    animation: wiggle 0.6s ease-in-out infinite;
+}
+
+.chest-img {
+    font-size: 38px;
+    position: absolute;
+    top: 18%;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.chest-label {
+    font-size: 10px;
+    color: #9D5CFF;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: absolute;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.chest-label.ready {
+    color: #52D681;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* SHOP & OTHER TABS */
+.shop-header {
+    font-family: 'Chewy', cursive;
+    color: #FF8C42;
+    font-size: 36px;
+    margin-bottom: 25px;
+    text-shadow:
+        3px 3px 0 #FFFFFF,
+        6px 6px 10px rgba(255, 140, 66, 0.3);
+    text-align: center;
+}
+
+.shop-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    width: 90%;
+    padding-bottom: 20px;
+    margin: 0 auto;
+}
+
+.shop-item {
+    background: linear-gradient(to bottom, #FFFFFF, #FFF5F8);
+    border: 4px solid #FFFFFF;
+    border-radius: 25px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow:
+        0 6px 0 rgba(255, 105, 180, 0.3),
+        0 12px 25px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.shop-item::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 8px;
+    right: 8px;
+    height: 30%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), transparent);
+    border-radius: 20px;
+}
+
+/* Team Tab Styling */
+.team-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.team-icon-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 5px dashed rgba(157, 92, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+    background: linear-gradient(to bottom, #FFFFFF, #F5F0FF);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.team-title {
+    font-family: 'Chewy', cursive;
+    color: #9D5CFF;
+    font-size: 28px;
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.team-desc {
+    text-align: center;
+    color: #7B3FF2;
+    font-size: 15px;
+    max-width: 270px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+/* Rank Tab */
+.rank-header {
+    font-family: 'Chewy', cursive;
+    color: #FF69B4;
+    font-size: 36px;
+    margin-bottom: 25px;
+    text-shadow:
+        3px 3px 0 #FFFFFF,
+        6px 6px 10px rgba(255, 105, 180, 0.3);
+}
+
+.rank-item {
+    width: 90%;
+    background: linear-gradient(to bottom, #FFFFFF, #FFF0F5);
+    padding: 18px;
+    border-radius: 20px;
+    border: 4px solid #FFFFFF;
+    margin: 0 auto 15px;
+    box-shadow:
+        0 5px 0 rgba(255, 105, 180, 0.3),
+        0 10px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: #7B3FF2;
+    position: relative;
+}
+
+.rank-item::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    right: 6px;
+    height: 40%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), transparent);
+    border-radius: 16px;
+}
+
+.rank-score {
+    color: #5DADE2;
+    font-family: 'Chewy', cursive;
+    font-size: 18px;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Events Tab */
+.event-card {
+    width: 90%;
+    margin: 20px auto;
+    height: 220px;
+    background: linear-gradient(135deg, #9D5CFF 0%, #7B3FF2 100%);
+    border: 5px solid #FFFFFF;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+    box-shadow:
+        0 8px 0 rgba(123, 63, 242, 0.5),
+        0 16px 35px rgba(0, 0, 0, 0.2);
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 10px;
+    right: 10px;
+    height: 35%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+    border-radius: 25px;
+}
+
+.event-decoration {
+    position: absolute;
+    right: -25px;
+    top: -25px;
+    font-size: 140px;
+    opacity: 0.15;
+}
+
+.event-title {
+    color: #FFFFFF;
+    font-family: 'Chewy', cursive;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    text-shadow:
+        2px 2px 0 rgba(123, 63, 242, 0.8),
+        4px 4px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.event-desc {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 70%;
+    line-height: 1.5;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+.event-footer {
+    margin-top: auto;
+    display: flex;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.event-timer {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}

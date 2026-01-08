@@ -1,0 +1,87 @@
+/* Animations & Keyframes */
+
+/* Shake Animation */
+#inner-screen.shake { 
+    animation: shakeAnim 0.3s cubic-bezier(.36,.07,.19,.97) both; 
+}
+
+@keyframes shakeAnim {
+    10%, 90% { transform: translate3d(-2px, 0, 0); } 
+    20%, 80% { transform: translate3d(4px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-6px, 0, 0); } 
+    40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+
+/* Glitch Animation */
+.logo-title {
+    animation: glitch 3s infinite;
+}
+
+@keyframes glitch { 
+    0% { 
+        transform: translate(0); 
+        text-shadow: 2px 2px 0px var(--neon-pink), -2px -2px 0px var(--neon-blue); 
+    } 
+    2% { 
+        transform: translate(-2px, 2px); 
+    } 
+    4% { 
+        transform: translate(2px, -2px); 
+    } 
+    6% { 
+        transform: translate(0); 
+    } 
+    100% { 
+        transform: translate(0); 
+    } 
+}
+
+/* Pulse Play Button Animation */
+.play-btn-large {
+    animation: pulsePlay 2s infinite;
+}
+
+@keyframes pulsePlay {
+    0% { 
+        box-shadow: 0 0 30px rgba(0, 243, 255, 0.4); 
+        transform: scale(1); 
+    }
+    50% { 
+        box-shadow: 0 0 50px rgba(0, 243, 255, 0.6); 
+        transform: scale(1.05); 
+    }
+    100% { 
+        box-shadow: 0 0 30px rgba(0, 243, 255, 0.4); 
+        transform: scale(1); 
+    }
+}
+
+/* Floating Text Animation */
+.floating-text {
+    animation: floatUp 1.0s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% { 
+        transform: translate(-50%, 0) scale(0.8); 
+        opacity: 0; 
+    }
+    20% { 
+        transform: translate(-50%, -40px) scale(1.2); 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translate(-50%, -100px) scale(1); 
+        opacity: 0; 
+    }
+}
+
+/* Danger Pulse Animation */
+#danger-line.warning { 
+    animation: pulseDanger 0.15s infinite alternate; 
+}
+
+@keyframes pulseDanger { 
+    from { opacity: 0.8; } 
+    to { opacity: 1; } 
+}

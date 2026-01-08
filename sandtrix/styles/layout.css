@@ -1,0 +1,365 @@
+/* Layout Styles */
+#game-layout {
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+    height: 100vh; 
+    width: 100vw; 
+    position: relative;
+}
+
+/* --- LOADING SCREEN --- */
+#loading-screen {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: #000; 
+    z-index: 200;
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    transition: opacity 0.5s ease-out;
+}
+#loading-screen.fade-out { 
+    opacity: 0; 
+    pointer-events: none; 
+}
+.loading-bar-container { 
+    width: 200px; 
+    height: 4px; 
+    background: #222; 
+    border-radius: 2px; 
+    margin-top: 20px; 
+    overflow: hidden; 
+}
+.loading-bar-fill { 
+    width: 0%; 
+    height: 100%; 
+    background: var(--neon-blue); 
+    box-shadow: 0 0 10px var(--neon-blue); 
+    transition: width 0.1s linear; 
+}
+
+/* --- MAIN GAME AREA --- */
+#main-area {
+    position: relative; 
+    z-index: 2; 
+    width: 100%; 
+    height: 100%;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    opacity: 0; 
+    transition: opacity 0.5s ease;
+}
+#main-area.visible { 
+    opacity: 1; 
+}
+
+#inner-screen {
+    position: relative; 
+    background-color: rgba(10, 12, 18, 0.85);
+    background-image: radial-gradient(circle at center, rgba(30,30,50,0.5) 0%, rgba(10,12,18,0.9) 100%);
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 0 60px rgba(0,0,0,0.8); 
+    overflow: hidden;
+    transform-origin: center;
+}
+
+/* --- HUD (Top Bar) --- */
+#hud-layer { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    pointer-events: none; 
+    z-index: 10; 
+}
+
+.hud-top-bar {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 90px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.95) 40%, transparent);
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-start;
+    padding: 15px 20px; 
+    pointer-events: auto;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    z-index: 50; 
+}
+
+/* Stat Box Styles */
+.stat-display { 
+    display: flex; 
+    flex-direction: column; 
+}
+.stat-display.right { 
+    align-items: flex-end; 
+    text-align: right; 
+}
+
+.stat-label { 
+    font-size: 10px; 
+    font-weight: 700; 
+    color: #888; 
+    letter-spacing: 2px; 
+    margin-bottom: 2px; 
+    text-transform: uppercase;
+    display: flex; 
+    align-items: center; 
+    gap: 5px;
+}
+
+/* Updated Value Styles with Icons */
+.stat-value-container {
+    font-family: 'Orbitron', sans-serif; 
+    font-size: 24px; 
+    color: #fff; 
+    text-shadow: 0 0 10px rgba(255,255,255,0.2); 
+    display: flex; 
+    align-items: center; 
+    gap: 8px;
+}
+.stat-value-container.highlight { 
+    color: var(--neon-blue); 
+    text-shadow: 0 0 15px rgba(0, 243, 255, 0.4); 
+}
+.stat-value-container.diamond { 
+    color: var(--diamond-color); 
+}
+
+.icon-stat { 
+    width: 22px; 
+    height: 22px; 
+    fill: currentColor; 
+    filter: drop-shadow(0 0 5px currentColor); 
+}
+.icon-trophy { 
+    width: 22px; 
+    height: 22px; 
+    fill: var(--gold-color); 
+    filter: drop-shadow(0 0 5px var(--gold-color)); 
+}
+
+.icon-small { 
+    width: 14px; 
+    height: 14px; 
+    fill: currentColor; 
+    display: inline-block; 
+    vertical-align: middle; 
+}
+.icon-medium { 
+    width: 20px; 
+    height: 20px; 
+    fill: currentColor; 
+}
+
+/* Settings Button */
+#settings-btn {
+    width: 40px; 
+    height: 40px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    cursor: pointer; 
+    transition: all 0.2s;
+    backdrop-filter: blur(4px); 
+    margin-left: 10px;
+}
+#settings-btn svg { 
+    width: 22px; 
+    height: 22px; 
+    fill: #fff; 
+    opacity: 0.8; 
+}
+#settings-btn:active { 
+    transform: scale(0.92); 
+    background: rgba(255,255,255,0.15); 
+}
+
+/* --- MENUS --- */
+.screen-overlay {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px);
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+    z-index: 100; 
+    opacity: 1; 
+    transition: opacity 0.3s, transform 0.3s;
+}
+.screen-overlay.hidden { 
+    opacity: 0; 
+    pointer-events: none; 
+    transform: scale(1.1); 
+}
+
+/* MENU TOP BAR */
+.menu-top-bar {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%;
+    display: flex; 
+    justify-content: space-between; 
+    padding: 20px 25px;
+}
+
+.main-menu-content {
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center;
+    height: 100%; 
+    width: 100%; 
+    padding-bottom: 100px; 
+}
+
+.logo-box { 
+    margin-bottom: 20px; 
+    text-align: center; 
+    position: relative; 
+}
+.logo-title {
+    font-family: 'Orbitron', sans-serif; 
+    font-size: 52px; 
+    font-weight: 900;
+    color: #fff; 
+    letter-spacing: -2px; 
+    line-height: 0.9;
+    text-shadow: 2px 2px 0px var(--neon-pink), -2px -2px 0px var(--neon-blue);
+}
+.logo-subtitle { 
+    font-size: 16px; 
+    color: var(--neon-blue); 
+    letter-spacing: 6px; 
+    text-transform: uppercase; 
+    margin-top: 10px; 
+    font-weight: 700;
+}
+
+/* TASKBAR STYLES */
+.menu-taskbar {
+    position: absolute; 
+    bottom: 40px; 
+    left: 50%; 
+    transform: translateX(-50%);
+    display: flex; 
+    align-items: flex-end; 
+    gap: 30px;
+    padding: 10px; 
+    z-index: 150;
+}
+
+.taskbar-btn {
+    width: 60px; 
+    height: 60px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    cursor: pointer; 
+    transition: all 0.2s;
+    backdrop-filter: blur(5px); 
+    color: #aaa;
+}
+.taskbar-btn svg { 
+    width: 24px; 
+    height: 24px; 
+    fill: #fff; 
+    margin-bottom: 4px; 
+    opacity: 0.8; 
+}
+.taskbar-btn span { 
+    font-size: 10px; 
+    font-weight: bold; 
+    letter-spacing: 1px; 
+}
+.taskbar-btn:active { 
+    transform: scale(0.9); 
+    background: rgba(255,255,255,0.1); 
+}
+.taskbar-btn:hover { 
+    border-color: rgba(255,255,255,0.3); 
+    color: #fff; 
+}
+
+.play-btn-large {
+    width: 100px; 
+    height: 100px;
+    background: linear-gradient(135deg, var(--neon-blue), #0077ff);
+    border-radius: 50%;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.4);
+    cursor: pointer; 
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 4px solid rgba(255,255,255,0.2);
+    margin-bottom: 10px; 
+}
+.play-btn-large svg { 
+    width: 40px; 
+    height: 40px; 
+    fill: #fff; 
+    margin-left: 5px; 
+}
+.play-btn-large:active { 
+    transform: scale(0.9); 
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.6); 
+}
+
+.stat-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px; 
+    margin-bottom: 30px; 
+    text-align: center; 
+}
+.stat-item .label { 
+    font-size: 10px; 
+    color: #888; 
+    margin-bottom: 5px; 
+}
+.stat-item .val { 
+    font-family: 'Orbitron'; 
+    font-size: 32px; 
+    color: #fff; 
+}
+
+#flash-overlay { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 0; 
+    pointer-events: none; 
+    z-index: 20; 
+    opacity: 0; 
+    transition: opacity 0.3s; 
+    mix-blend-mode: screen; 
+    background-color: white; 
+}

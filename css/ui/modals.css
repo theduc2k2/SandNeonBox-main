@@ -1,0 +1,173 @@
+/* * /css/ui/modals.css
+ * RESPONSIBILITY: Styles for overlays, popups, pause menu, settings, and modal-specific content.
+ */
+
+.screen-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(135, 206, 235, 0.95);
+    /* Sky blue tint */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.screen-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.1);
+}
+
+.settings-content {
+    width: 90%;
+    max-width: 360px;
+    background: #FFFFFF;
+    border: 5px solid #FFD93D;
+    border-radius: 30px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.settings-title {
+    font-family: 'Chewy', cursive;
+    font-size: 32px;
+    color: #9D5CFF;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #FFF0F5;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.setting-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #5A3E7C;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* CANDY MODAL & BUTTONS (PAUSE MENU) */
+.candy-modal {
+    background: #FFFFFF;
+    border: 6px solid #BFEAF5;
+    border-radius: 35px;
+    padding: 25px;
+    width: 85%;
+    max-width: 320px;
+    box-shadow:
+        0 10px 0 #89C4D6,
+        0 20px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.candy-modal.small {
+    width: 80%;
+    padding: 15px;
+    border-color: #FFE5EC;
+    box-shadow: 0 8px 0 #FFB7C5, 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    font-family: 'Chewy', cursive;
+    font-size: 38px;
+    color: #9D5CFF;
+    text-shadow: 2px 2px 0 #FFF;
+    margin-bottom: 20px;
+    transform: rotate(-2deg);
+}
+
+/* Sub-overlay cho Shop Mini */
+.sub-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 30px;
+}
+
+/* --- PAUSE MENU SHOP STYLES --- */
+.pause-shop-section {
+    margin: 15px 0;
+    width: 100%;
+    border-top: 2px dashed #EEE;
+    border-bottom: 2px dashed #EEE;
+    padding: 15px 0;
+}
+
+.pause-shop-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    color: #FF8C42;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.mini-shop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.mini-shop-item {
+    background: #FAFAFA;
+    border: 2px solid #DDD;
+    border-radius: 15px;
+    padding: 8px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.mini-shop-item:active {
+    transform: scale(0.95);
+    background: #EFEFEF;
+    border-color: #BBB;
+}
+
+.mini-item-icon {
+    font-size: 24px;
+    margin-bottom: 5px;
+    line-height: 1;
+}
+
+.mini-item-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5DADE2;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.mini-item-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: #9D5CFF;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sandtrix - Ultimate v26 (Fast Scoring)</title>
+    
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Orbitron:wght@700;900&display=swap">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/ui.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+
+<div id="game-layout">
+    <div id="loading-screen">
+        <div style="font-family:'Orbitron'; font-size:24px; letter-spacing:4px; color:#fff;">DREAMFORGE</div>
+        <div class="loading-bar-container"><div class="loading-bar-fill" id="loading-fill"></div></div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div id="main-area">
+        <div id="inner-screen">
+            
+            <div id="hud-layer">
+                <div class="hud-top-bar">
+                    <!-- LEFT: SCORE -->
+                    <div class="stat-display">
+                        <div class="stat-label">SCORE</div>
+                        <!-- Updated structure for Icon next to Value -->
+                        <div class="stat-value-container highlight">
+                            <svg class="icon-trophy" viewBox="0 0 24 24"><path d="M20.2 2H3.8c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h.2c.5 3 3.1 5.3 6.2 5.8.5 1.5 1.9 2.6 3.6 2.6s3.1-1.1 3.6-2.6c3.1-.5 5.7-2.8 6.2-5.8h.2c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-14.4 6H4V4h1.8v4zm12.4 0h-1.8V4h1.8v4z"/></svg>
+                            <span id="score-val">0</span>
+                        </div>
+                        <div style="font-size:10px; color:#666;">BEST: <span id="best-val">0</span></div>
+                    </div>
+                    
+                    <!-- RIGHT: DIAMONDS & SETTINGS -->
+                    <div style="display:flex; align-items:center;">
+                        <div class="stat-display right">
+                            <div class="stat-label" style="justify-content:flex-end;">DIAMONDS</div>
+                            <!-- Updated structure for Icon next to Value -->
+                            <div class="stat-value-container diamond">
+                                <span id="diamond-val">0</span>
+                                <svg class="icon-stat" viewBox="0 0 24 24"><path d="M12,2L2,12l10,10l10-10L12,2z M12,18l-6-6l6-6l6,6L12,18z"/></svg>
+                            </div>
+                        </div>
+                        <div id="settings-btn" onclick="togglePause()">
+                            <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="combo-display">COMBO!</div>
+            </div>
+            
+            <div id="flash-overlay"></div>
+            <div id="danger-line"></div>
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- MAIN MENU -->
+            <div id="main-menu" class="screen-overlay">
+                <div class="menu-top-bar">
+                    <div class="stat-display">
+                        <div class="stat-label">HIGH SCORE</div>
+                        <div class="stat-value-container" style="justify-content: flex-start;">
+                            <svg class="icon-trophy" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M20.2 2H3.8c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h.2c.5 3 3.1 5.3 6.2 5.8.5 1.5 1.9 2.6 3.6 2.6s3.1-1.1 3.6-2.6c3.1-.5 5.7-2.8 6.2-5.8h.2c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-14.4 6H4V4h1.8v4zm12.4 0h-1.8V4h1.8v4z"/></svg>
+                            <span id="menu-high-score">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-display right">
+                        <div class="stat-label" style="justify-content:flex-end;">WALLET</div>
+                        <div class="stat-value-container diamond" style="justify-content: flex-end;">
+                            <span id="menu-diamond-total">0</span>
+                            <svg class="icon-stat" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12,2L2,12l10,10l10-10L12,2z M12,18l-6-6l6-6l6,6L12,18z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-menu-content">
+                    <div class="logo-box">
+                        <div class="logo-title">NEON<br>SANDTRIX</div>
+                        <div class="logo-subtitle">Ultimate Edition</div>
+                    </div>
+                </div>
+
+                <div class="menu-taskbar">
+                    <div class="taskbar-btn" onclick="openStore()">
+                        <!-- Replaced Shop Icon with Diamond Icon and applied Color & Glow -->
+                        <svg viewBox="0 0 24 24" style="fill: var(--diamond-color); filter: drop-shadow(0 0 8px var(--diamond-color));"><path d="M12,2L2,12l10,10l10-10L12,2z M12,18l-6-6l6-6l6,6L12,18z"/></svg>
+                        <span style="color: var(--diamond-color);">SHOP</span>
+                    </div>
+                    <div class="play-btn-large" onclick="startGame()">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="taskbar-btn" onclick="openSettings()">
+                        <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58 c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94 L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29 L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12 s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96 c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54 c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+                        <span>SETTINGS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS MENU -->
+            <div id="settings-menu" class="screen-overlay hidden">
+                <div class="settings-content">
+                    <h2 style="font-family:'Orbitron'; text-align:center; margin-bottom:25px; color:#fff;">SETTINGS</h2>
+                    <div id="settings-rows-container"></div>
+                    <button class="menu-btn secondary" style="width:100%" onclick="closeSettings()">DONE</button>
+                </div>
+            </div>
+
+            <!-- STORE MENU -->
+            <div id="store-menu" class="screen-overlay hidden">
+                <div class="settings-content">
+                    <div class="store-header">
+                        <svg class="icon-stat" style="width:30px; height:30px; fill:var(--diamond-color);" viewBox="0 0 24 24"><path d="M12,2L2,12l10,10l10-10L12,2z M12,18l-6-6l6-6l6,6L12,18z"/></svg>
+                        <span id="store-diamond-display">0</span>
+                    </div>
+                    <div id="store-items-container"></div>
+                    <button class="menu-btn secondary" style="width:100%" onclick="closeStore()">BACK</button>
+                </div>
+            </div>
+
+            <!-- PAUSE MENU -->
+            <div id="pause-menu" class="screen-overlay hidden">
+                <div class="settings-content">
+                    <h2 style="font-family:'Orbitron'; text-align:center; margin-bottom:15px; color:#fff;">PAUSED</h2>
+                    
+                    <div style="display:flex; justify-content:center; align-items:center; gap:5px; margin-bottom:15px;">
+                        <span style="color:#888; font-size:12px;">WALLET:</span>
+                        <svg class="icon-stat" style="width:16px; height:16px; fill:var(--diamond-color);" viewBox="0 0 24 24"><path d="M12,2L2,12l10,10l10-10L12,2z M12,18l-6-6l6-6l6,6L12,18z"/></svg>
+                        <span id="pause-diamond-display" style="color:var(--diamond-color); font-family:'Orbitron'">0</span>
+                    </div>
+
+                    <div class="section-title">QUICK SHOP</div>
+                    <div class="ingame-shop-grid">
+                        <div class="ingame-shop-item">
+                            <div style="font-size:24px;">💣</div>
+                            <div class="shop-name">Bomb x1</div>
+                            <button id="btn-ig-bomb" class="buy-btn-small" onclick="buyItemInGame('bomb')">100 <svg class="icon-small" viewBox="0 0 24 24" style="fill:var(--diamond-color); margin-left:2px;"><path d="M12,2L2,12l10,10l10-10L12,2z M12,18l-6-6l6-6l6,6L12,18z"/></svg></button>
+                        </div>
+                        <div class="ingame-shop-item">
+                            <div style="font-size:24px; color:#00f3ff">💧</div>
+                            <div class="shop-name">Wipe x1</div>
+                            <button id="btn-ig-eraser" class="buy-btn-small" onclick="buyItemInGame('eraser')">300 <svg class="icon-small" viewBox="0 0 24 24" style="fill:var(--diamond-color); margin-left:2px;"><path d="M12,2L2,12l10,10l10-10L12,2z M12,18l-6-6l6-6l6,6L12,18z"/></svg></button>
+                        </div>
+                         <div class="ingame-shop-item">
+                            <div style="font-size:24px; color:#9d00ff">🌀</div>
+                            <div class="shop-name">Vortex x1</div>
+                            <button id="btn-ig-vortex" class="buy-btn-small" onclick="buyItemInGame('vortex')">500 <svg class="icon-small" viewBox="0 0 24 24" style="fill:var(--diamond-color); margin-left:2px;"><path d="M12,2L2,12l10,10l10-10L12,2z M12,18l-6-6l6-6l6,6L12,18z"/></svg></button>
+                        </div>
+                    </div>
+
+                    <div class="section-title">SETTINGS</div>
+                    <div id="pause-settings-container"></div>
+
+                    <div style="display:flex; gap:10px; margin-top:20px;">
+                        <button class="menu-btn primary" style="flex:1; padding:10px; margin:0;" onclick="togglePause()">RESUME</button>
+                        <button class="menu-btn secondary" style="flex:1; padding:10px; margin:0;" onclick="quitGame()">EXIT</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME OVER -->
+            <div id="game-over" class="screen-overlay hidden">
+                <h1 style="font-family: 'Orbitron'; font-size: 42px; margin-bottom: 10px; color: #ff003c;">GAME OVER</h1>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <div class="label">FINAL SCORE</div>
+                        <div id="go-score" class="val">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="label">EARNED</div>
+                        <div id="go-diamonds" class="val" style="color:var(--diamond-color)">+0 <svg class="icon-stat" style="width:24px;height:24px;vertical-align:middle; fill:currentColor" viewBox="0 0 24 24"><path d="M12,2L2,12l10,10l10-10L12,2z M12,18l-6-6l6-6l6,6L12,18z"/></svg></div>
+                    </div>
+                </div>
+                <button class="menu-btn primary" onclick="startGame()">TRY AGAIN</button>
+                <button class="menu-btn secondary" onclick="quitGame()">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="scripts/config/constants.js"></script>
+<script src="scripts/config/settings.js"></script>
+<script src="scripts/config/prices.js"></script>
+
+<script src="scripts/utils/math.js"></script>
+<script src="scripts/utils/helpers.js"></script>
+<script src="scripts/utils/effects.js"></script>
+
+<script src="scripts/core/Storage.js"></script>
+<script src="scripts/core/Audio.js"></script>
+<script src="scripts/core/Input.js"></script>
+<script src="scripts/core/Renderer.js"></script>
+
+<script src="scripts/gameplay/Particle.js"></script>
+<script src="scripts/gameplay/Grid.js"></script>
+<script src="scripts/gameplay/Physics.js"></script>
+<script src="scripts/gameplay/ComboSystem.js"></script>
+<script src="scripts/gameplay/Vortex.js"></script>
+<script src="scripts/gameplay/Items.js"></script>
+
+<script src="scripts/ui/HUD.js"></script>
+<script src="scripts/ui/MainMenu.js"></script>
+<script src="scripts/ui/PauseMenu.js"></script>
+<script src="scripts/ui/SettingsMenu.js"></script>
+<script src="scripts/ui/StoreMenu.js"></script>
+<script src="scripts/ui/GameOver.js"></script>
+
+<script src="scripts/core/Game.js"></script>
+<script src="scripts/main.js"></script>
+
+</body>
+</html>

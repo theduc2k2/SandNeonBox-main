@@ -1,0 +1,12 @@
+/* CSS Variables - Colors, Theme */
+:root {
+    --neon-blue: #00f3ff;
+    --neon-pink: #ff00ff;
+    --neon-green: #00ff41;
+    --diamond-color: #00e5ff;
+    --gold-color: #ffd700;
+    --bg-dark: #050510;
+    --glass-bg: rgba(20, 20, 35, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --vortex-color: #9d00ff;
+}

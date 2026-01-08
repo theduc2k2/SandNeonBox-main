@@ -1,0 +1,23 @@
+/* Reset & Base Styles */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    margin: 0; 
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle at 50% 120%, #1a1a40 0%, #000 70%);
+    font-family: 'Rajdhani', sans-serif;
+    color: white;
+    touch-action: none; 
+    user-select: none; 
+    -webkit-user-select: none;
+}
+
+canvas#gameCanvas { 
+    display: block; 
+    background: transparent; 
+}
